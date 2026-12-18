@@ -55,8 +55,8 @@ Amt-X bundles several open-source components:
 
 | Component | License | Role |
 |-----------|---------|------|
-| [Penumbra](https://github.com/antumbra-official/penumbra) | AGPL-3.0 | MediaTek DA protocol, scatter, XFlash/XML |
-| [nusb](https://github.com/nusb-dev/nusb) | MIT/Apache-2.0 | Windows WinUSB backend |
+| [Penumbra](https://github.com/shomykohai/penumbra) | AGPL-3.0 | MediaTek DA protocol, scatter, XFlash/XML |
+| nusb | MIT/Apache-2.0 | Windows WinUSB backend |
 | [libusb](https://libusb.info/) | LGPL-2.1 | Linux/macOS USB backend |
 | [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) | Apache-2.0 | Shared UI (Android + Desktop) |
 | [Kotlin](https://kotlinlang.org/) | Apache-2.0 | Platform layer |
