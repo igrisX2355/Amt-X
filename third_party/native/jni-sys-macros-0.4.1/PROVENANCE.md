@@ -1,0 +1,1 @@
+License files fetched unchanged from the jni-sys-macros 0.4.1 source repository root at commit 64d77b7a5f119d7b55b4e2c169a4668067ff59e6, matching the published crate .cargo_vcs_info.json. The published crate omits root license files. Source: https://raw.githubusercontent.com/jni-rs/jni-sys/64d77b7a5f119d7b55b4e2c169a4668067ff59e6/

@@ -1,0 +1,52 @@
+name: Windows portable EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Select native Rust toolchain
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          if ($LASTEXITCODE -ne 0) { throw 'Rust installation failed' }
+          rustup override set 1.100.1-x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { throw 'Rust toolchain selection failed' }
+      - name: Test and package portable Windows EXE
+        run: .\tools\build_windows.ps1
+      - name: Verify portable extraction and bundled application launch
+        run: .\tools\windows-portable\verify.ps1 -Executable composeApp/build/compose/binaries/portable/Amt-X-0.1.0-portable.exe -ReportDirectory build/windows-launch
+      - name: Upload portable EXE and verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Amt-X-windows-portable-x64
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            composeApp/build/compose/binaries/portable/*.exe
+            composeApp/build/compose/binaries/portable/*.json
+            build/windows-validation/**
+            build/windows-launch/**
+            composeApp/build/test-results/desktopTest/*.xml

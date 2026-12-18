@@ -1,0 +1,11 @@
+[workspace]
+members = ["engine", "native"]
+resolver = "2"
+
+[profile.release]
+debug = 0
+strip = "debuginfo"
+lto = "thin"
+codegen-units = 1
+# Keep unwinding: JNI translates caught Rust panics into JVM exceptions.
+panic = "unwind"

@@ -1,0 +1,25 @@
+[package]
+name = "amtx-native"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "amtx_native"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+penumbra-desktop = ["amtx-engine/penumbra-desktop"]
+penumbra-winusb = ["amtx-engine/penumbra-winusb"]
+penumbra-android = ["dep:penumbra-mtk", "amtx-engine/penumbra-external"]
+
+[dependencies]
+amtx-engine = { path = "../engine" }
+jni = { version = "=0.21.1", default-features = false }
+
+
+penumbra-mtk = { path = "../../vendor/penumbra/core", default-features = false, features = ["external-transport"], optional = true }
+
+[target.'cfg(windows)'.dependencies]
+serialport = { version = "4.7.3", features = ["usbportinfo-location"] }

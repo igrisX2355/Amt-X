@@ -1,0 +1,24 @@
+[package]
+name = "amtx-engine"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[features]
+default = []
+penumbra-desktop = ["dep:penumbra-mtk", "penumbra-mtk/libusb"]
+penumbra-winusb = ["dep:penumbra-mtk", "penumbra-mtk/nusb"]
+penumbra-external = ["dep:penumbra-mtk", "penumbra-mtk/external-transport"]
+
+[dependencies]
+# Match Antumbra's signing and automatic DA compatibility workflows explicitly.
+# Keep backend selection separate; unknown/unsupported devices can still fail.
+penumbra-mtk = { path = "../../vendor/penumbra/core", default-features = false, features = ["localslakeyring", "exploits"], optional = true }
+
+# Antumbra also accepts existing Windows VCOM/CDC drivers through native COM.
+# Keep this target-specific so Android never gains a host serial dependency.
+[target.'cfg(windows)'.dependencies]
+penumbra-mtk = { path = "../../vendor/penumbra/core", default-features = false, features = ["serial"], optional = true }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exactly the fresh BROM/preloader identities in MediaTekUsbIds; no VID-wide matching. -->
+<resources>
+    <usb-device vendor-id="3725" product-id="3" />
+    <usb-device vendor-id="4046" product-id="61952" />
+    <usb-device vendor-id="4046" product-id="53737" />
+    <usb-device vendor-id="4046" product-id="53730" />
+    <usb-device vendor-id="4046" product-id="53740" />
+    <usb-device vendor-id="4046" product-id="53725" />
+    <usb-device vendor-id="3725" product-id="24576" />
+    <usb-device vendor-id="3725" product-id="8192" />
+    <usb-device vendor-id="3725" product-id="8447" />
+    <usb-device vendor-id="3725" product-id="12288" />
+    <usb-device vendor-id="4100" product-id="24576" />
+    <usb-device vendor-id="8921" product-id="6" />
+</resources>
