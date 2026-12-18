@@ -146,7 +146,7 @@ def rust_notices(target, penumbra=False, android=False):
     if penumbra:
         # A source distribution can vendor Penumbra without its nested Git database.
         # Never report the enclosing application's HEAD as the upstream revision.
-        revision = (ROOT / "vendor/penumbra/UPSTREAM_REVISION").read_text(encoding="utf-8").strip()
+        revision = (ROOT / "third_party/native/penumbra/UPSTREAM_REVISION").read_text(encoding="utf-8").strip()
         if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
             raise RuntimeError("Invalid vendored Penumbra upstream revision")
         output += ["", "=" * 72, "penumbra-mtk 2.0.0", "License: AGPL-3.0-or-later", "Source: https://github.com/shomykohai/penumbra", "Vendored source revision: " + revision, backend_notice(target, android), "Compatibility: upstream localslakeyring and exploits enabled, including automatic DA patches/extensions and no-signer fallback; device support is limited and no remote signer is configured.", "Android callback JNI is also compiled on the host for scripted transport verification.", "Local modifications: external-transport feature and conditional built-in port exports permit a caller-supplied MtkPort without a native USB backend; localslakeyring explicitly enables its sha2 dependency; DA completion, status and nonzero packet-length checks are hardened with scripted protocol regressions. See docs/PENUMBRA_PATCHES.md.", "Source license:", (ROOT / "vendor/penumbra/LICENSE").read_text(encoding="utf-8")]
