@@ -55,7 +55,7 @@ Default Android ABI: `arm64-v8a`. Override with `-PandroidAbis=arm64-v8a,x86_64`
   
 ## Licenses & credits
 
-Banner credit: @Srijanisntonline
+Banner credit: https://t.me/Srijanisntonline
 
 Amt-X bundles several open-source components:
 
@@ -71,4 +71,4 @@ Amt-X bundles several open-source components:
 
 Full license texts are packaged in the build output (`THIRD_PARTY_RUST.txt` for native deps).
 
-**Manifested & Integrated by Srijan!!!** 😉
+**Manifested & Integrated by Srijan!!!** 😉 (RKTRAV)
