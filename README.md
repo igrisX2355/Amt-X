@@ -65,4 +65,4 @@ Amt-X bundles several open-source components:
 
 Full license texts are packaged in the build output (`THIRD_PARTY_RUST.txt` for native deps).
 
-**Manifested & Integrated by Srijan!!!**😉
+**Manifested & Integrated by Srijan!!!** 😉
