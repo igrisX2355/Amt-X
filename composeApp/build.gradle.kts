@@ -12,7 +12,7 @@ val nativeBuilder = rootProject.file("tools/build_native.py")
 val pythonCommand = providers.gradleProperty("pythonExe").getOrElse(if (System.getProperty("os.name").startsWith("Windows")) "python" else "python3")
 val rustSources = rootProject.fileTree("rust") { include("Cargo.toml", "Cargo.lock", "engine/**", "native/**") }
 val penumbraSources = rootProject.fileTree("vendor/penumbra") {
-    include("Cargo.toml", "LICENSE", "UPSTREAM_REVISION", "core/**")
+    include("Cargo.toml", "LICENSE", "core/**")
     exclude("**/target/**")
 }
 val rustLicenseSources = rootProject.fileTree("third_party/native")

@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main, master]
+    paths-ignore:
+      - 'README.md'
+      - '**/README.md'
 
 permissions:
   contents: read
@@ -20,6 +23,29 @@ jobs:
         with:
           persist-credentials: false
           submodules: recursive
+      - name: Validate vendored Penumbra checkout
+        run: |
+          $revisionFile = 'third_party/native/penumbra/UPSTREAM_REVISION'
+          if (!(Test-Path -LiteralPath $revisionFile -PathType Leaf)) {
+            throw "Missing tracked Penumbra revision metadata: $revisionFile"
+          }
+          $revision = ([string](Get-Content -LiteralPath $revisionFile -Raw)).Trim()
+          if ($revision -cnotmatch '^[0-9a-f]{40}$') {
+            throw "Invalid Penumbra revision metadata in $revisionFile"
+          }
+          if (!(Test-Path -LiteralPath 'vendor/penumbra/.git' -PathType Leaf) -and !(Test-Path -LiteralPath 'vendor/penumbra/.git' -PathType Container)) {
+            throw 'Penumbra submodule was not initialized.'
+          }
+          $submoduleRevisionOutput = git -C vendor/penumbra rev-parse HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Penumbra submodule revision could not be read.' }
+          $submoduleRevision = ([string]$submoduleRevisionOutput).Trim()
+          if ($submoduleRevision -ne $revision) {
+            throw "Penumbra revision mismatch: metadata=$revision checkout=$submoduleRevision"
+          }
+          if (!(Test-Path -LiteralPath 'vendor/penumbra/LICENSE' -PathType Leaf)) {
+            throw 'Penumbra submodule is missing LICENSE.'
+          }
+          Write-Host "Validated Penumbra revision $revision"
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin

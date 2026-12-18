@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="thumbnail.jpg" alt="Amt-X banner" width="720">
+</p>
+
 # Amt-X 😄
 
 **Amt isn't a copy — it's a carefully chosen name. Yes, It works similar to the tool you're thinking.**
@@ -50,6 +54,8 @@ Default Android ABI: `arm64-v8a`. Override with `-PandroidAbis=arm64-v8a,x86_64`
 - `docs/PENUMBRA_PATCHES.md` — local changes to the Penumbra vendor
   
 ## Licenses & credits
+
+Banner credit: @Srijanisntonline
 
 Amt-X bundles several open-source components:
 
