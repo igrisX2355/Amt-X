@@ -1,8 +1,8 @@
 # Amt-X 😄
 
-**Amt** isn't a copy — it's a carefully chosen name.
+**Amt** isn't a copy — it's a carefully chosen name. Yes, It works similar to the tool you're thinking.
 
-A cross-platform tool for MediaTek devices. Works on Android and Windows.
+An Open-Source tool for MediaTek devices. Works on Android and Windows. No root required. just OTG.
 
 ## What it does
 
@@ -11,11 +11,13 @@ A cross-platform tool for MediaTek devices. Works on Android and Windows.
 - **ADB** — device discovery, reboot, reboot-to-bootloader (bundled tools on Windows)
 - **Scatter parsing** — built-in Rust parser, handles batch selection and preflight checks
 
+**DISCLAIMER:** Use this tool at your own risk. Flashing operations may brick your device, cause data loss, or result in permanent damage. I, the developer, and any contributors take absolutely no responsibility for any damage or loss caused by using this tool. You are solely responsible for your actions and their consequences.
+
 ## Platforms
 
 | Platform | USB Backend | Notes |
 |----------|-------------|-------|
-| Android | USB Host (permission-gated) | APK install, no root |
+| Android | USB Host | APK install, no root |
 | Windows | WinUSB → COM/VCOM fallback | One portable EXE, bundled JVM + Platform Tools |
 | Linux/macOS | libusb | Desktop build |
 
