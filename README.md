@@ -48,8 +48,6 @@ Default Android ABI: `arm64-v8a`. Override with `-PandroidAbis=arm64-v8a,x86_64`
 
 - `docs/NATIVE_ENGINE.md` — how the Rust engine works across platforms
 - `docs/PENUMBRA_PATCHES.md` — local changes to the Penumbra vendor
-- 
-**Manifested & Integrated by Srijan!!!**
   
 ## Licenses & credits
 
@@ -66,3 +64,5 @@ Amt-X bundles several open-source components:
 | [Gradle](https://gradle.org/) | Apache-2.0 | Build system |
 
 Full license texts are packaged in the build output (`THIRD_PARTY_RUST.txt` for native deps).
+
+**Manifested & Integrated by Srijan!!!**😉
