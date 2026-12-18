@@ -11,7 +11,7 @@ crate-type = ["cdylib", "staticlib", "rlib"]
 default = []
 penumbra-desktop = ["dep:penumbra-mtk", "penumbra-mtk/libusb"]
 penumbra-winusb = ["dep:penumbra-mtk", "penumbra-mtk/nusb"]
-penumbra-external = ["dep:penumbra-mtk", "penumbra-mtk/external-transport"]
+penumbra-external = ["dep:penumbra-mtk", "penumbra-mtk/nusb"]
 
 [dependencies]
 # Match Antumbra's signing and automatic DA compatibility workflows explicitly.

@@ -19,7 +19,7 @@ amtx-engine = { path = "../engine" }
 jni = { version = "=0.21.1", default-features = false }
 
 
-penumbra-mtk = { path = "../../vendor/penumbra/core", default-features = false, features = ["external-transport"], optional = true }
+penumbra-mtk = { path = "../../vendor/penumbra/core", default-features = false, features = ["nusb"], optional = true }
 
 [target.'cfg(windows)'.dependencies]
 serialport = { version = "4.7.3", features = ["usbportinfo-location"] }
