@@ -4,7 +4,7 @@
 
 # Amt-X 😄
 
-**Amt isn't a copy — it's a carefully chosen name. Yes, It works similar to the tool you're thinking.**
+**Amt-X isn't a copy — it's a carefully chosen name. Yes, It works similar to the tool you're thinking.**
 
 An Open-Source tool for MediaTek devices. Works on Android and Windows. No root required. just OTG. 
 
