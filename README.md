@@ -1,8 +1,8 @@
 # Amt-X 😄
 
-**Amt** isn't a copy — it's a carefully chosen name. Yes, It works similar to the tool you're thinking.
+**Amt isn't a copy — it's a carefully chosen name. Yes, It works similar to the tool you're thinking.**
 
-An Open-Source tool for MediaTek devices. Works on Android and Windows. No root required. just OTG.
+An Open-Source tool for MediaTek devices. Works on Android and Windows. No root required. just OTG. 
 
 ## What it does
 
@@ -48,7 +48,9 @@ Default Android ABI: `arm64-v8a`. Override with `-PandroidAbis=arm64-v8a,x86_64`
 
 - `docs/NATIVE_ENGINE.md` — how the Rust engine works across platforms
 - `docs/PENUMBRA_PATCHES.md` — local changes to the Penumbra vendor
-
+- 
+**Manifested & Integrated by Srijan!!!**
+  
 ## Licenses & credits
 
 Amt-X bundles several open-source components:
